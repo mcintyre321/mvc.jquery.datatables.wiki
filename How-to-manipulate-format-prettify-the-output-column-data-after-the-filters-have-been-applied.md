@@ -1,6 +1,4 @@
-"How can I manipulate the final page of output column data, after the filters have been applied?".
-
-If so, you are in luck. DataTablesResult.Create takes a 3rd parameter, which allows you to transform the column values, and is only applied to the final page of results, after filtering/sorting has taken place.
+DataTablesResult.Create takes a 3rd parameter, which allows you to transform the column values, and is only applied to the final page of results, after filtering/sorting has taken place.
 
 The parameter is a Func, and you basically return an object with similarly named properties to the TDataRow, and those properties are used in place of the original column value. e.g.
 
@@ -14,9 +12,13 @@ public class MessageRow
     public string UserLink {get;set;}
     public string Text {get;set;}
 }
-...
-IQueryable<MessageRow> messageRows = ...;
+
+
+// in your controller
+public ActionResult GetData(DataTablesParam param)
 return DataTablesResult.Create(queryable, param, messageRow => new {
+     IQueryable<MessageRow> messageRows = someDataSource.Select(dataEntity => new MessageRow(dataEntity));
+
      CreatedDate = messageRow.CreatedDate.ToFriendlyTimeString(), 
      User = "<a href='" + messageRow.UserLink + "'>" + messageRow.User + "</a>"
 });
