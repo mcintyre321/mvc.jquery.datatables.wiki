@@ -4,22 +4,26 @@ If so, you are in luck. DataTablesResult.Create takes a 3rd parameter, which all
 
 The parameter is a Func, and you basically return an object with similarly named properties to the TDataRow, and those properties are used in place of the original column value. e.g.
 
-`public class MessageRow`
-`{`
-    `public string CreatedDate{get;set;}`
-    `public string User {get;set;} //want to search users by name`
-    `public [DataTablesExclude] //don't want this as a column`
-    `public string UserLink {get;set;}`
-    `public string Text {get;set;}`
-`}`
-`...`
-`IQueryable<MessageRow> messageRows = ...;`
-`return DataTablesResult.Create(queryable, param, messageRow => new {`
-     `CreatedDate = messageRow.CreatedDate.ToFriendlyTimeString(), `
-     `User = "<a href='" + messageRow.UserLink + "'>" + messageRow.User + "</a>"`
-`});`
+```
 
-The transform below would
+public class MessageRow
+{
+    public string CreatedDate{get;set;}
+    public string User {get;set;} //want to search users by name
+    public [DataTablesExclude] //don't want this as a column
+    public string UserLink {get;set;}
+    public string Text {get;set;}
+}
+...
+IQueryable<MessageRow> messageRows = ...;
+return DataTablesResult.Create(queryable, param, messageRow => new {
+     CreatedDate = messageRow.CreatedDate.ToFriendlyTimeString(), 
+     User = "<a href='" + messageRow.UserLink + "'>" + messageRow.User + "</a>"
+});
+
+```
+
+The transform would
 
 * render a friendly formatted CreatedDate
 * render a link for the User column
