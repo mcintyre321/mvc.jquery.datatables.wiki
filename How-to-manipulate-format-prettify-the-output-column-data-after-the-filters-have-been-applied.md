@@ -1,6 +1,10 @@
-DataTablesResult.Create takes a 3rd parameter, which allows you to transform the column values, and is only applied to the final page of results, after filtering/sorting has taken place.
 
-The parameter is a Func, and you basically return an object with similarly named properties to the TDataRow, and those properties are used in place of the original column value. e.g.
+The IQueryable that is passed as the first parameter should be IQuerable<TViewModel> where the properties correspond to the columns you want in the table, and the properties are of the rich Types (e.g. DateTime etc.) so that filters/sorts can be issued correctly.
+
+The filters/sort/skip/take are applied to the IQueryable, and a page of results is generated. This is when we do a final transform to prettify any columns which need it.
+
+The 3rd parameter, `Func<TViewModel, object> transform` is then run against each TViewModel in the page of results, and the properties from the transform result are merged over the properties from the TViewModel. This allows you to replace the column values with html or other values.
+
 
 ```
 
