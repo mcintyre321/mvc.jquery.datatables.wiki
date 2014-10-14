@@ -22,18 +22,21 @@ public class MessageViewModel
     [DataTablesExclude] public User UserEntity {get;set;} //dont want this as a column, we are keeping it here so we can use it in the transform  
     public string Text {get;set;}
 }
-...
-IQueryable<Message> messages = db.Query<Message>();
-IQueryable<MessageViewModel> messageViewModels = messages.Select(m => new MessageViewModel {
-    CreatedDate = m.CreatedDate,
-    User = m.User.Name,
-    Text = m.Text
-});
 
-return DataTablesResult.Create(messages, param, x => new  {
-     CreatedDate = x.CreatedDate.ToFriendlyTimeString(), 
-     User =string.Format("<a href='/users/{0}'>{1}</a>", r.UserEnt.Id, r.UserEnt.Name)
-r.Name));
+[HttpPost]
+ActionResult GetMessagesDataRows(DataTablesParam param)
+{
+    IQueryable<Message> messages = db.Query<Message>();
+    IQueryable<MessageViewModel> messageViewModels = messages.Select(m => new MessageViewModel {
+        CreatedDate = m.CreatedDate,
+        User = m.User.Name,
+        Text = m.Text
+    });
+
+    return DataTablesResult.Create(messages, param, x => new  {
+        CreatedDate = x.CreatedDate.ToFriendlyTimeString(), 
+        User =string.Format("<a href='/users/{0}'>{1}</a>", r.UserEnt.Id, r.UserEnt.Name)
+    });
 });
 
 
