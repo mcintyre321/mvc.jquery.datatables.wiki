@@ -21,23 +21,19 @@ public class MessageViewModel
     public string User {get;set;} 
     [DataTablesExclude] public User UserEntity {get;set;} //dont want this as a column, we are keeping it here so we can use it in the transform  
     public string Text {get;set;}
-    [DataTables(Searchable = false) //don't have a way to query an ICollection properly
-    public  ICollection<Recipients> Recipients {get; set;}
 }
 ...
 IQueryable<Message> messages = db.Query<Message>();
 IQueryable<MessageViewModel> messageViewModels = messages.Select(m => new MessageViewModel {
     CreatedDate = m.CreatedDate,
     User = m.User.Name,
-    Text = m.Text,
-    Recipients = m.Recipients,
+    Text = m.Text
 });
 
 return DataTablesResult.Create(messages, param, x => new  {
      CreatedDate = x.CreatedDate.ToFriendlyTimeString(), 
      User =string.Format("<a href='/users/{0}'>{1}</a>", r.UserEnt.Id, r.UserEnt.Name)
-     //Text = x.Text, <- not needed, the original property is fine
-     Recipients = string.Joint(',', x.Recipients.Select(r => string.Format("<a href='/users/{0}'>{1}</a>", r.Id, r.Name));
+r.Name));
 });
 
 
