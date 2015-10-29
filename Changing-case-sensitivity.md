@@ -2,7 +2,7 @@ If you are using a case-sensitive provider (e.g. Linq To Objects) but you would 
 
  - Install-package QueryInterceptor (https://www.nuget.org/packages/QueryInterceptor/)
 
- - From the gist copy IQueryableCaseExtensions and SetComparerExpressionVisitor into your web project, so the Controller with the DataTableResult action can use them.
+ - From the [[ gist | https://gist.github.com/mcintyre321/6294588 ]] copy IQueryableCaseExtensions and SetComparerExpressionVisitor into your web project, so the Controller with the DataTableResult action can use them.
 
  - Change your controller code to something like this:
 
